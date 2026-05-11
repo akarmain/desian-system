@@ -2,7 +2,7 @@
 // No domain-specific types here (e.g., no GameState, UpgradeTone)
 // This keeps UI layer separate from application logic
 
-export type ButtonVariant = 'default' | 'terminal' | 'ghost' | 'outline' | 'destructive' | 'accent'
+export type ButtonVariant = 'default' | 'terminal' | 'ghost' | 'outline' | 'destructive' | 'accent' | 'glitch'
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
 export type ButtonType = 'button' | 'submit' | 'reset'
 

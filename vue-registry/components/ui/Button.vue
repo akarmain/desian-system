@@ -9,6 +9,7 @@
     :aria-busy="loading || undefined"
     :aria-disabled="as !== 'button' && (disabled || loading) ? 'true' : undefined"
     :class="['btn', `btn--${variant}`, `btn--${size}`, { 'btn--loading': loading }]"
+    :data-text="variant === 'glitch' ? dataText : undefined"
     v-bind="$attrs"
   >
     <slot v-if="!loading" name="left" />
@@ -40,6 +41,7 @@ interface Props {
   rel?: string
   disabled?: boolean
   loading?: boolean
+  dataText?: string
 }
 
 withDefaults(defineProps<Props>(), {
@@ -52,6 +54,7 @@ withDefaults(defineProps<Props>(), {
   rel: undefined,
   disabled: false,
   loading: false,
+  dataText: undefined,
 })
 </script>
 
@@ -139,6 +142,51 @@ withDefaults(defineProps<Props>(), {
   animation: btn-spin 0.8s linear infinite;
 }
 @keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* Glitch variant */
+.btn--glitch {
+  position: relative;
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+  isolation: isolate;
+  overflow: hidden;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 12px;
+}
+.btn--glitch::before,
+.btn--glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font: 700 12px/1 var(--font-mono, 'JetBrains Mono', monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn--glitch::before { color: var(--cyan, #00e5ff); }
+.btn--glitch::after  { color: var(--danger, #ff3b5c); }
+.btn--glitch:hover:not(:disabled) {
+  background: var(--primary-soft, color-mix(in srgb, var(--primary) 12%, transparent));
+  border-color: var(--primary);
+  color: var(--primary);
+  filter: none;
+}
+.btn--glitch:hover:not(:disabled)::before {
+  opacity: 1;
+  animation: carmine-glitch-layer-a 0.38s steps(2) infinite;
+}
+.btn--glitch:hover:not(:disabled)::after {
+  opacity: 1;
+  animation: carmine-glitch-layer-b 0.38s steps(2) infinite 0.14s;
+}
 
 /* Respect user motion preference */
 @media (prefers-reduced-motion: reduce) {

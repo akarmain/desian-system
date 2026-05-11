@@ -1,0 +1,329 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "carmine",
+  "homepage": "https://github.com/akarmain/desian-system",
+  "items": [
+    {
+      "name": "carmine-core",
+      "type": "registry:style",
+      "title": "Carmine Core",
+      "description": "Carmine design tokens, global styles, animations, and the cn() utility. Install this first.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/carmine/styles/tokens.css",
+          "type": "registry:style",
+          "target": "app/styles/carmine/tokens.css"
+        },
+        {
+          "path": "registry/carmine/styles/animations.css",
+          "type": "registry:style",
+          "target": "app/styles/carmine/animations.css"
+        },
+        {
+          "path": "registry/carmine/styles/globals.css",
+          "type": "registry:style",
+          "target": "app/styles/carmine/globals.css"
+        },
+        {
+          "path": "registry/carmine/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        },
+        {
+          "path": "registry/carmine/docs/AGENTS.md",
+          "type": "registry:file",
+          "target": "docs/carmine/AGENTS.md"
+        },
+        {
+          "path": "registry/carmine/docs/DESIGN.md",
+          "type": "registry:file",
+          "target": "docs/carmine/DESIGN.md"
+        },
+        {
+          "path": "registry/carmine/docs/TOKENS.md",
+          "type": "registry:file",
+          "target": "docs/carmine/TOKENS.md"
+        },
+        {
+          "path": "registry/carmine/docs/COMPONENTS.md",
+          "type": "registry:file",
+          "target": "docs/carmine/COMPONENTS.md"
+        },
+        {
+          "path": "registry/carmine/docs/PATTERNS.md",
+          "type": "registry:file",
+          "target": "docs/carmine/PATTERNS.md"
+        }
+      ],
+      "cssVars": {}
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Carmine Button — mono uppercase letterforms, sharp corners, hover-only glow. Variants: default, terminal, ghost, outline, destructive, accent.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Lined card surface. Variants: default (faint internal grid), glass, terminal (CRT scan-lines), elevated.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Sharp 1px input. Focus state uses an inset rail in --ring. Variants: default, command, search.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Tiny mono-uppercase chip. Variants: default, accent, muted, terminal, primary, success, warning, destructive.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/components/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Radix-backed tabs styled with Carmine's mono-uppercase trigger and inset underline.",
+      "dependencies": [
+        "@radix-ui/react-tabs",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/components/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Radix dialog with Carmine's sharp 1px frame, dark blurred backdrop, and primary halo on the surface.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Radix dropdown styled with mono-uppercase items and a hairline primary halo.",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Radix tooltip with a hairline border and dark elevated panel.",
+      "dependencies": [
+        "@radix-ui/react-tooltip",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/components/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-terminal",
+      "type": "registry:block",
+      "title": "Hero — Terminal",
+      "description": "Two-column hero: glitch headline + lead + actions on the left, terminal panel + metric strip on the right.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/button.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/carmine/blocks/hero-terminal.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-card",
+      "type": "registry:block",
+      "title": "Project Card",
+      "description": "Reusable work/case-study card with status, metrics strip, tag list, and CTA.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/card.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/badge.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/carmine/blocks/project-card.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/project-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-panel",
+      "type": "registry:block",
+      "title": "Command Panel",
+      "description": "Terminal/command-style panel with macOS-style square dots, label, scan-lines and animated cursor.",
+      "registryDependencies": ["https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"],
+      "files": [
+        {
+          "path": "registry/carmine/blocks/command-panel.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/command-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skills-grid",
+      "type": "registry:block",
+      "title": "Skills / Stack Grid",
+      "description": "Grid of bordered cells inside a single outer frame. Used for stacks, features, or skills.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/carmine/blocks/skills-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/skills-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-console",
+      "type": "registry:block",
+      "title": "Contact Console",
+      "description": "Contact section: terminal transcript paired with a sharp brief form.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/input.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/button.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/badge.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/command-panel.json"
+      ],
+      "files": [
+        {
+          "path": "registry/carmine/blocks/contact-console.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact-console.tsx"
+        }
+      ]
+    },
+    {
+      "name": "full-landing-page",
+      "type": "registry:block",
+      "title": "Full Landing Page",
+      "description": "Complete landing page assembled from local Carmine components and blocks.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/button.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/badge.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/card.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/hero-terminal.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/project-card.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/command-panel.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/skills-grid.json",
+        "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/contact-console.json"
+      ],
+      "files": [
+        {
+          "path": "registry/carmine/blocks/full-landing-page.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/full-landing-page.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@akarmain/carmine-vue",
+  "version": "1.0.0",
+  "description": "Vue 3 / Nuxt component collection for Akarmain design system",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.ts",
+      "import": "./lib/index.ts"
+    },
+    "./components/*": "./components/*",
+    "./composables/*": "./composables/*",
+    "./lib/*": "./lib/*",
+    "./styles/tokens.css": "./styles/tokens.css",
+    "./styles/animations.css": "./styles/animations.css",
+    "./styles/globals.css": "./styles/globals.css"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0",
+    "reka-ui": "^2.0.0"
+  },
+  "devDependencies": {
+    "vue": "^3.3.0",
+    "reka-ui": "^2.0.0",
+    "typescript": "^5.0.0",
+    "vue-tsc": "^2.1.10",
+    "@vue/test-utils": "^2.4.0"
+  },
+  "dependencies": {
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^2.2.0"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "nuxt",
+    "components",
+    "design-system",
+    "ui",
+    "accessibility"
+  ],
+  "author": "akarmain",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akarmain/desian-system"
+  }
+}

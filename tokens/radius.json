@@ -1,0 +1,9 @@
+{
+  "scale": {
+    "none": "0px",
+    "default": "0px",
+    "full": "9999px"
+  },
+  "note": "Zero-radius policy: all components use 0px by default. Full is reserved for pill shapes only."
+}
+

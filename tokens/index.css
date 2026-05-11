@@ -1,0 +1,181 @@
+/* Akarmain Design System — CSS Variables
+   Source of truth: tokens/*.json + carmine-ui-registry/styles/
+   Dark-first, zero-radius, technical aesthetic.
+   Two layers: brand tokens + semantic tokens. */
+
+:root {
+  /* Typography */
+  --ds-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --ds-font-body:    'Inter', system-ui, sans-serif;
+  --ds-font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --ds-font-pixel:   'VT323', ui-monospace, monospace;
+
+  /* Motion */
+  --ds-motion-fast:   80ms;
+  --ds-motion-normal: 180ms;
+  --ds-motion-slow:   320ms;
+  --ds-ease-carmine:  cubic-bezier(.2, .8, .2, 1);
+
+  /* Radius — zero-radius policy */
+  --ds-radius: 0px;
+
+  /* Spacing scale (4px cadence) */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+  --ds-space-12: 48px;
+  --ds-space-16: 64px;
+  --ds-space-20: 80px;
+
+  /* Z-index scale */
+  --ds-z-topbar:  50;
+  --ds-z-overlay: 60;
+  --ds-z-command: 70;
+  --ds-z-toast:   80;
+}
+
+/* ── DARK THEME (default) ────────────────────────────────── */
+:root,
+[data-theme='dark'],
+.dark {
+  /* Brand surfaces */
+  --ds-bg:           #07070c;
+  --ds-bg2:          #0c0c14;
+  --ds-surface:      #0f0f1a;
+  --ds-surface-2:    #151525;
+  --ds-surface-3:    #1c1c30;
+
+  /* Brand text */
+  --ds-text:         #eeeaff;
+  --ds-text-soft:    #bbb6d4;
+  --ds-muted:        #706c88;
+  --ds-subtle:       #3f3c55;
+
+  /* Brand lines */
+  --ds-border:       #1e1e34;
+  --ds-border-hi:    #30305a;
+
+  /* Brand accents */
+  --ds-primary:      #7c5cff;
+  --ds-primary-2:    #9b7dff;
+  --ds-primary-3:    #c4b5fd;
+  --ds-primary-soft: rgba(124, 92, 255, .12);
+  --ds-primary-glow: rgba(124, 92, 255, .4);
+
+  --ds-cyan:         #00e5ff;
+  --ds-cyan-soft:    rgba(0, 229, 255, .1);
+  --ds-cyan-glow:    rgba(0, 229, 255, .35);
+
+  --ds-green:        #00ff88;
+  --ds-green-soft:   rgba(0, 255, 136, .1);
+
+  --ds-amber:        #ffb800;
+  --ds-amber-soft:   rgba(255, 184, 0, .12);
+
+  --ds-danger:       #ff3b5c;
+  --ds-danger-soft:  rgba(255, 59, 92, .12);
+
+  /* Texture & terminal */
+  --ds-grid-line:    rgba(124, 92, 255, .035);
+  --ds-term-bg:      #030308;
+  --ds-term-text:    #aaa8c8;
+  --ds-code-bg:      #04040a;
+
+  /* Shadow system */
+  --ds-shadow-glow:    0 0 22px var(--ds-primary-glow);
+  --ds-shadow-glow-sm: 0 0 12px var(--ds-primary-glow);
+  --ds-shadow-modal:   0 32px 80px rgba(0, 0, 0, .7), 0 0 0 1px var(--ds-primary-soft), 0 0 40px var(--ds-primary-glow);
+  --ds-shadow-overlay: 0 16px 40px rgba(0, 0, 0, .5), 0 0 0 1px var(--ds-primary-soft);
+  --ds-shadow-toast:   0 8px 24px rgba(0, 0, 0, .5), 0 0 0 1px var(--ds-primary-soft);
+
+  /* Semantic aliases (shadcn-compatible naming) */
+  --ds-background:           var(--ds-bg);
+  --ds-foreground:           var(--ds-text);
+  --ds-card:                 var(--ds-surface);
+  --ds-card-foreground:      var(--ds-text);
+  --ds-popover:              var(--ds-bg2);
+  --ds-popover-foreground:   var(--ds-text);
+  --ds-primary-foreground:   #ffffff;
+  --ds-secondary:            var(--ds-surface-2);
+  --ds-secondary-foreground: var(--ds-text);
+  --ds-muted-bg:             var(--ds-surface-2);
+  --ds-muted-foreground:     var(--ds-muted);
+  --ds-accent:               var(--ds-cyan);
+  --ds-accent-foreground:    #000000;
+  --ds-destructive:          var(--ds-danger);
+  --ds-destructive-foreground: #ffffff;
+  --ds-input:                var(--ds-border);
+  --ds-ring:                 var(--ds-primary);
+}
+
+/* ── LIGHT THEME ─────────────────────────────────────────── */
+[data-theme='light'],
+.light {
+  --ds-bg:           #f5f4ff;
+  --ds-bg2:          #ffffff;
+  --ds-surface:      #ffffff;
+  --ds-surface-2:    #eeecfb;
+  --ds-surface-3:    #e0ddf5;
+
+  --ds-text:         #0e0c1e;
+  --ds-text-soft:    #2e2b45;
+  --ds-muted:        #5f5c7a;
+  --ds-subtle:       #9590b0;
+
+  --ds-border:       #d4d0ea;
+  --ds-border-hi:    #b5b0d5;
+
+  --ds-primary:      #6642ee;
+  --ds-primary-2:    #8060ff;
+  --ds-primary-3:    #3b22bb;
+  --ds-primary-soft: rgba(102, 66, 238, .1);
+  --ds-primary-glow: rgba(102, 66, 238, .2);
+
+  --ds-cyan:         #0088bb;
+  --ds-cyan-soft:    rgba(0, 136, 187, .1);
+  --ds-cyan-glow:    rgba(0, 136, 187, .2);
+
+  --ds-green:        #00aa55;
+  --ds-green-soft:   rgba(0, 170, 85, .1);
+
+  --ds-amber:        #cc8800;
+  --ds-amber-soft:   rgba(204, 136, 0, .1);
+
+  --ds-danger:       #dd1144;
+  --ds-danger-soft:  rgba(221, 17, 68, .1);
+
+  --ds-grid-line:    rgba(102, 66, 238, .04);
+  --ds-term-bg:      #eeeafb;
+  --ds-term-text:    #2e2b4a;
+  --ds-code-bg:      #e8e5f8;
+
+  --ds-shadow-glow:    0 0 18px var(--ds-primary-glow);
+  --ds-shadow-glow-sm: 0 0 10px var(--ds-primary-glow);
+  --ds-shadow-modal:   0 24px 60px rgba(60, 40, 200, .18), 0 0 0 1px var(--ds-primary-soft);
+  --ds-shadow-overlay: 0 16px 40px rgba(60, 40, 200, .15), 0 0 0 1px var(--ds-primary-soft);
+  --ds-shadow-toast:   0 8px 24px rgba(60, 40, 200, .15), 0 0 0 1px var(--ds-primary-soft);
+
+  --ds-background:           var(--ds-bg);
+  --ds-foreground:           var(--ds-text);
+  --ds-card:                 var(--ds-surface);
+  --ds-card-foreground:      var(--ds-text);
+  --ds-popover:              var(--ds-bg2);
+  --ds-popover-foreground:   var(--ds-text);
+  --ds-primary-foreground:   #ffffff;
+  --ds-secondary:            var(--ds-surface-2);
+  --ds-secondary-foreground: var(--ds-text);
+  --ds-muted-bg:             var(--ds-surface-2);
+  --ds-muted-foreground:     var(--ds-muted);
+  --ds-accent:               var(--ds-cyan);
+  --ds-accent-foreground:    #ffffff;
+  --ds-destructive:          var(--ds-danger);
+  --ds-destructive-foreground: #ffffff;
+  --ds-input:                var(--ds-border);
+  --ds-ring:                 var(--ds-primary);
+}
+

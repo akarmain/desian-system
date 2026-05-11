@@ -1,0 +1,54 @@
+/* ──────────────────────────────────────────────────────────
+   CARMINE — ANIMATIONS
+
+   Motion is functional, not decorative.
+   Glitch happens only on hover.
+   All animations respect prefers-reduced-motion.
+   ──────────────────────────────────────────────────────────── */
+
+/* Idle ambient glitch — subtle chromatic flicker */
+@keyframes carmine-glitch-shadow {
+  0%, 82%, 100% { text-shadow: none; }
+  83% { text-shadow: -2px 0 rgba(0, 229, 255, .55), 2px 0 rgba(255, 59, 92, .45); }
+  85% { text-shadow:  2px 0 rgba(124, 92, 255, .5),  -1px 0 rgba(0, 229, 255, .4); }
+  87% { text-shadow: none; }
+  88% { text-shadow: -1px 0 rgba(255, 59, 92, .3); }
+  90% { text-shadow: none; }
+}
+
+/* Heading hover-glitch — intentional, not jittery */
+@keyframes carmine-glitch-h1 {
+  0%, 100% { text-shadow: none; transform: translate(0, 0); }
+  10%      { text-shadow: -3px 0 var(--cyan), 3px 0 var(--danger); transform: translate(1px, 0); }
+  18%      { text-shadow:  3px 0 var(--primary), -2px 0 var(--cyan); transform: translate(-1px, 0); }
+  26%      { text-shadow: none; transform: translate(0, 0); }
+  42%      { text-shadow: -2px 0 rgba(255, 59, 92, .6); transform: translate(1px, 0); }
+  48%      { text-shadow: none; transform: translate(0, 0); }
+}
+
+/* Button glitch layers */
+@keyframes carmine-glitch-layer-a {
+  0%   { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 34%);   transform: translate(-4px, 0); }
+  50%  { clip-path: polygon(0 58%, 100% 58%, 100% 86%, 0 86%); transform: translate( 4px, 0); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 34%);   transform: translate(-4px, 0); }
+}
+@keyframes carmine-glitch-layer-b {
+  0%   { clip-path: polygon(0 42%, 100% 42%, 100% 70%, 0 70%); transform: translate( 4px, 0); }
+  50%  { clip-path: polygon(0 14%, 100% 14%, 100% 46%, 0 46%); transform: translate(-3px, 0); }
+  100% { clip-path: polygon(0 42%, 100% 42%, 100% 70%, 0 70%); transform: translate( 4px, 0); }
+}
+
+@keyframes carmine-blink   { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
+@keyframes carmine-spin    { to { transform: rotate(360deg) } }
+@keyframes carmine-fade-up { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes carmine-slide-in{ from { opacity: 0; transform: translateX(18px) } to { opacity: 1; transform: translateX(0) } }
+@keyframes carmine-shimmer { 100% { transform: translateX(100%) } }
+
+/* Reduced-motion guard — applies system-wide */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

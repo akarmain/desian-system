@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "project-card",
+  "type": "registry:block",
+  "title": "Project Card",
+  "description": "Reusable work/case-study card with status, metrics strip, tag list, and CTA.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json",
+    "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/card.json",
+    "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/badge.json",
+    "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/carmine/blocks/project-card.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport {\n  Card,\n  CardHeader,\n  CardTitle,\n  CardContent,\n  CardFooter,\n} from '@/components/ui/card';\nimport { Badge, type BadgeProps } from '@/components/ui/badge';\nimport { Button } from '@/components/ui/button';\nimport { cn } from '@/lib/utils';\n\nexport interface ProjectCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  title: string;\n  status?: { label: string; tone?: BadgeProps['variant'] };\n  kind?: string;\n  description?: string;\n  metrics?: { label: string; value: string }[];\n  tags?: string[];\n  cta?: {\n    label: string;\n    onAction?: () => void;\n    href?: string;\n  };\n}\n\n/**\n * ProjectCard.\n *\n * Reusable work-card surface used in case-study grids.\n * Lined card + status badge + small metric strip + footer CTA.\n */\nexport function ProjectCard({\n  title,\n  status,\n  kind,\n  description,\n  metrics,\n  tags,\n  cta,\n  className,\n  ...props\n}: ProjectCardProps) {\n  return (\n    <Card className={cn('gap-4', className)} {...props}>\n      <CardHeader>\n        <div className=\"flex flex-col gap-1.5\">\n          {kind ? (\n            <span className=\"font-mono font-bold uppercase tracking-[0.07em] text-[10px] text-[var(--muted-foreground)]\">\n              {kind}\n            </span>\n          ) : null}\n          <CardTitle>{title}</CardTitle>\n        </div>\n        {status ? <Badge variant={status.tone ?? 'primary'}>{status.label}</Badge> : null}\n      </CardHeader>\n\n      {description ? (\n        <p className=\"text-[14px] leading-[1.6] text-[var(--text-soft,_var(--muted-foreground))]\">\n          {description}\n        </p>\n      ) : null}\n\n      {metrics && metrics.length > 0 ? (\n        <CardContent>\n          <div className=\"grid grid-cols-3 border border-[var(--border)]\">\n            {metrics.map((m, i) => (\n              <div\n                key={i}\n                className={cn(\n                  'p-2.5',\n                  i < metrics.length - 1 && 'border-r border-[var(--border)]',\n                )}\n              >\n                <strong className=\"block font-display font-bold text-[18px] leading-none text-[var(--foreground)] mb-1\">\n                  {m.value}\n                </strong>\n                <span className=\"font-mono font-semibold uppercase tracking-[0.06em] text-[10px] text-[var(--muted-foreground)]\">\n                  {m.label}\n                </span>\n              </div>\n            ))}\n          </div>\n        </CardContent>\n      ) : null}\n\n      {tags && tags.length > 0 ? (\n        <div className=\"flex flex-wrap gap-1.5\">\n          {tags.map((t) => (\n            <Badge key={t}>{t}</Badge>\n          ))}\n        </div>\n      ) : null}\n\n      {cta ? (\n        <CardFooter>\n          {cta.href ? (\n            <Button asChild variant=\"outline\" size=\"sm\">\n              <a href={cta.href}>{cta.label}</a>\n            </Button>\n          ) : (\n            <Button variant=\"outline\" size=\"sm\" onClick={cta.onAction}>\n              {cta.label}\n            </Button>\n          )}\n        </CardFooter>\n      ) : null}\n    </Card>\n  );\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/project-card.tsx"
+    }
+  ]
+}

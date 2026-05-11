@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Tiny mono-uppercase chip. Variants: default, accent, muted, terminal, primary, success, warning, destructive.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/carmine/components/ui/badge.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\n/**\n * Carmine Badge.\n *\n * Tiny, dense, mono-uppercase status chip.\n * `terminal` = pixel font for retro/CLI surfaces.\n */\nconst badgeVariants = cva(\n  [\n    'inline-flex items-center gap-1',\n    'min-h-[22px] px-2.5',\n    'border font-mono font-bold tracking-[0.06em]',\n    'text-[10px] uppercase leading-none',\n  ].join(' '),\n  {\n    variants: {\n      variant: {\n        default: 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]',\n        accent:  'border-[var(--cyan)] bg-[var(--cyan-soft)] text-[var(--cyan)]',\n        muted:   'border-[var(--border)] bg-[var(--secondary)] text-[var(--muted-foreground)]',\n        terminal:[\n          'border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]',\n          'font-pixel normal-case tracking-[0.05em] text-[12px]',\n        ].join(' '),\n        primary:    'border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]',\n        success:    'border-[var(--green)]  bg-[var(--green-soft)]  text-[var(--green)]',\n        warning:    'border-[var(--amber)]  bg-[var(--amber-soft)]  text-[var(--amber)]',\n        destructive:'border-[var(--destructive)] bg-[var(--danger-soft)] text-[var(--destructive)]',\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n);\n\nexport interface BadgeProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof badgeVariants> {}\n\nconst Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(\n  ({ className, variant, ...props }, ref) => (\n    <span\n      ref={ref}\n      className={cn(badgeVariants({ variant }), className)}\n      {...props}\n    />\n  ),\n);\nBadge.displayName = 'Badge';\n\nexport { Badge, badgeVariants };\n",
+      "type": "registry:ui",
+      "target": "components/ui/badge.tsx"
+    }
+  ]
+}

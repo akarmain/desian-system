@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Radix-backed tabs styled with Carmine's mono-uppercase trigger and inset underline.",
+  "dependencies": [
+    "@radix-ui/react-tabs",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/carmine/components/ui/tabs.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport * as TabsPrimitive from '@radix-ui/react-tabs';\nimport { cn } from '@/lib/utils';\n\n/**\n * Carmine Tabs.\n *\n * Mono uppercase triggers. Active tab gets a primary inset underline\n * (`shadow-[inset_0_-2px_0_var(--primary)]`) and a faint primary tint.\n */\n\nconst Tabs = TabsPrimitive.Root;\n\nconst TabsList = React.forwardRef<\n  React.ElementRef<typeof TabsPrimitive.List>,\n  React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.List\n    ref={ref}\n    className={cn('flex gap-0.5', className)}\n    {...props}\n  />\n));\nTabsList.displayName = 'TabsList';\n\nconst TabsTrigger = React.forwardRef<\n  React.ElementRef<typeof TabsPrimitive.Trigger>,\n  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.Trigger\n    ref={ref}\n    className={cn(\n      'inline-flex items-center min-h-[34px] px-3',\n      'border border-transparent bg-transparent text-[var(--muted-foreground)]',\n      'font-mono font-bold uppercase tracking-[0.04em] text-[11px] leading-none',\n      'cursor-pointer transition-all duration-[180ms] ease-[cubic-bezier(.2,.8,.2,1)]',\n      'hover:border-[var(--border)] hover:text-[var(--foreground)] hover:bg-[var(--card)]',\n      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]',\n      'data-[state=active]:border-[var(--primary)] data-[state=active]:text-[var(--foreground)]',\n      'data-[state=active]:bg-[var(--primary-soft)]',\n      'data-[state=active]:shadow-[inset_0_-2px_0_var(--primary)]',\n      'motion-reduce:transition-none',\n      className,\n    )}\n    {...props}\n  />\n));\nTabsTrigger.displayName = 'TabsTrigger';\n\nconst TabsContent = React.forwardRef<\n  React.ElementRef<typeof TabsPrimitive.Content>,\n  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.Content\n    ref={ref}\n    className={cn(\n      'p-[18px] border border-t-0 border-[var(--border)] bg-[var(--card)]',\n      'text-[14px] text-[var(--muted-foreground)]',\n      'data-[state=active]:animate-[carmine-fade-up_320ms_cubic-bezier(.2,.8,.2,1)]',\n      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]',\n      'motion-reduce:animate-none',\n      className,\n    )}\n    {...props}\n  />\n));\nTabsContent.displayName = 'TabsContent';\n\nexport { Tabs, TabsList, TabsTrigger, TabsContent };\n",
+      "type": "registry:ui",
+      "target": "components/ui/tabs.tsx"
+    }
+  ]
+}

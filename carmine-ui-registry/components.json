@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "default",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/registry/carmine/components",
+    "utils": "@/registry/carmine/lib/utils",
+    "ui": "@/registry/carmine/components/ui",
+    "lib": "@/registry/carmine/lib",
+    "hooks": "@/registry/carmine/hooks"
+  },
+  "registries": {
+    "@carmine": "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/{name}.json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "Sharp 1px input. Focus state uses an inset rail in --ring. Variants: default, command, search.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/akarmain/desian-system/main/carmine-ui-registry/public/r/carmine-core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/carmine/components/ui/input.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\n/**\n * Carmine Input.\n *\n * Sharp 1px border. Mono digits. Focus state uses a 3px inset rail\n * in `--ring` instead of a soft halo — keeps the technical feel.\n */\nconst inputVariants = cva(\n  [\n    'w-full px-3 min-h-[40px]',\n    'border bg-[var(--card)] text-[var(--foreground)]',\n    'font-mono text-[13px] leading-none',\n    'placeholder:text-[var(--subtle)]',\n    'transition-[border-color,box-shadow] duration-[180ms] ease-[cubic-bezier(.2,.8,.2,1)]',\n    'focus:outline-none focus:border-[var(--ring)]',\n    'focus:[box-shadow:inset_3px_0_0_var(--ring)]',\n    'focus-visible:outline-none',\n    'disabled:opacity-[0.45] disabled:cursor-not-allowed',\n    'aria-[invalid=true]:border-[var(--destructive)]',\n    'aria-[invalid=true]:[box-shadow:inset_3px_0_0_var(--destructive)]',\n    'motion-reduce:transition-none',\n  ].join(' '),\n  {\n    variants: {\n      variant: {\n        default: 'border-[var(--input)]',\n        command: [\n          'border-transparent bg-transparent px-0',\n          'font-body text-[16px] placeholder:text-[var(--muted-foreground)]',\n          'focus:[box-shadow:none] focus:border-transparent',\n        ].join(' '),\n        search: [\n          'border-[var(--input)] pl-9',\n          // The pl-9 leaves room for a leading icon rendered by the parent.\n        ].join(' '),\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n);\n\nexport interface InputProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,\n    VariantProps<typeof inputVariants> {}\n\nconst Input = React.forwardRef<HTMLInputElement, InputProps>(\n  ({ className, variant, type = 'text', ...props }, ref) => (\n    <input\n      ref={ref}\n      type={type}\n      className={cn(inputVariants({ variant }), className)}\n      {...props}\n    />\n  ),\n);\nInput.displayName = 'Input';\n\nexport { Input, inputVariants };\n",
+      "type": "registry:ui",
+      "target": "components/ui/input.tsx"
+    }
+  ]
+}

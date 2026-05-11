@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hero Section Example</title>
+    <link rel="stylesheet" href="../tokens/index.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: var(--ds-font-sans);
+        color: var(--ds-color-text-primary);
+        background: var(--ds-color-bg-canvas);
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 48px 16px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: center;
+      }
+      .card {
+        background: var(--ds-color-bg-surface);
+        border: 1px solid var(--ds-color-border-subtle);
+        border-radius: var(--ds-radius-lg);
+        padding: 24px;
+        box-shadow: var(--ds-shadow-sm);
+      }
+      .h1 {
+        margin: 0 0 12px 0;
+        font-size: 30px;
+        line-height: 1.2;
+      }
+      .p {
+        margin: 0 0 16px 0;
+        color: var(--ds-color-text-secondary);
+        line-height: 1.5;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        border: 0;
+        border-radius: var(--ds-radius-md);
+        padding: 10px 14px;
+        font-weight: 600;
+        cursor: pointer;
+        background: var(--ds-color-interactive-primary);
+        color: var(--ds-color-text-on-accent);
+        transition: transform var(--ds-duration-fast) var(--ds-easing-standard);
+      }
+      .btn:hover {
+        background: var(--ds-color-interactive-primary-hover);
+      }
+      .btn:active {
+        transform: translateY(1px);
+        background: var(--ds-color-interactive-primary-active);
+      }
+      .btn:focus-visible {
+        outline: 3px solid var(--ds-color-interactive-focus);
+        outline-offset: 2px;
+      }
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <h1 class="h1">Design System</h1>
+          <p class="p">Токены, компоненты и паттерны для быстрых, консистентных интерфейсов.</p>
+          <div class="row">
+            <button class="btn" type="button">Начать</button>
+            <button class="btn" type="button" style="background: transparent; color: var(--ds-color-text-primary); border: 1px solid var(--ds-color-border-default);">
+              Документация
+            </button>
+          </div>
+        </div>
+        <div class="card" aria-label="Preview card">
+          <div style="font-family: var(--ds-font-mono); font-size: 14px; color: var(--ds-color-text-secondary);">
+            $ tokens/colors.json
+            <br />
+            $ tokens/index.css
+            <br />
+            $ components/button.md
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

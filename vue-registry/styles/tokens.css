@@ -1,0 +1,192 @@
+/* ──────────────────────────────────────────────────────────
+   CARMINE — DESIGN TOKENS
+   Sharp. Fast. Technical. Zero-radius. Dark-first.
+
+   Two layers:
+   1) Brand tokens   (--bg, --surface, --primary, --cyan, …)
+   2) Semantic tokens (shadcn-compatible: --background, --foreground, …)
+   ──────────────────────────────────────────────────────────── */
+
+:root {
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --font-pixel:   'VT323', ui-monospace, monospace;
+
+  /* Motion */
+  --motion-fast:   80ms;
+  --motion-normal: 180ms;
+  --motion-slow:   320ms;
+  --ease-carmine:  cubic-bezier(.2, .8, .2, 1);
+
+  /* Radius — zero-radius policy */
+  --radius: 0px;
+
+  /* Spacing scale (carmine cadence: tight, technical) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Z-index scale */
+  --z-topbar:  50;
+  --z-overlay: 60;
+  --z-command: 70;
+  --z-toast:   80;
+}
+
+/* ── DARK THEME ──────────────────────────────────────────── */
+:root,
+[data-theme='dark'],
+.dark {
+  /* Brand surfaces */
+  --bg:           #07070c;
+  --bg2:          #0c0c14;
+  --surface:      #0f0f1a;
+  --surface-2:    #151525;
+  --surface-3:    #1c1c30;
+
+  /* Brand text */
+  --text:         #eeeaff;
+  --text-soft:    #bbb6d4;
+  --muted:        #706c88;
+  --subtle:       #3f3c55;
+
+  /* Brand lines */
+  --border:       #1e1e34;
+  --border-hi:    #30305a;
+
+  /* Brand accents */
+  --primary:      #7c5cff;
+  --primary-2:    #9b7dff;
+  --primary-3:    #c4b5fd;
+  --primary-soft: rgba(124, 92, 255, .12);
+  --primary-glow: rgba(124, 92, 255, .4);
+
+  --cyan:         #00e5ff;
+  --cyan-soft:    rgba(0, 229, 255, .1);
+  --cyan-glow:    rgba(0, 229, 255, .35);
+
+  --green:        #00ff88;
+  --green-soft:   rgba(0, 255, 136, .1);
+
+  --amber:        #ffb800;
+  --amber-soft:   rgba(255, 184, 0, .12);
+
+  --danger:       #ff3b5c;
+  --danger-soft:  rgba(255, 59, 92, .12);
+
+  /* Texture layers */
+  --grid-line:    rgba(124, 92, 255, .035);
+  --term-bg:      #030308;
+  --term-text:    #aaa8c8;
+  --code-bg:      #04040a;
+
+  /* Glow / shadow system */
+  --shadow-glow:    0 0 22px var(--primary-glow);
+  --shadow-glow-sm: 0 0 12px var(--primary-glow);
+  --shadow-modal:   0 32px 80px rgba(0, 0, 0, .7), 0 0 0 1px var(--primary-soft), 0 0 40px var(--primary-glow);
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, .5), 0 0 0 1px var(--primary-soft);
+  --shadow-toast:   0 8px 24px rgba(0, 0, 0, .5), 0 0 0 1px var(--primary-soft);
+
+  /* ── Semantic tokens (shadcn-compatible) ── */
+  --background:           var(--bg);
+  --foreground:           var(--text);
+
+  --card:                 var(--surface);
+  --card-foreground:      var(--text);
+
+  --popover:              var(--bg2);
+  --popover-foreground:   var(--text);
+
+  --primary-foreground:   #ffffff;
+
+  --secondary:            var(--surface-2);
+  --secondary-foreground: var(--text);
+
+  --muted-bg:             var(--surface-2);
+  --muted-foreground:     var(--muted);
+
+  --accent:               var(--cyan);
+  --accent-foreground:    #000000;
+
+  --destructive:          var(--danger);
+  --destructive-foreground: #ffffff;
+
+  --input:                var(--border);
+  --ring:                 var(--primary);
+}
+
+/* ── LIGHT THEME ─────────────────────────────────────────── */
+[data-theme='light'],
+.light {
+  --bg:           #f5f4ff;
+  --bg2:          #ffffff;
+  --surface:      #ffffff;
+  --surface-2:    #eeecfb;
+  --surface-3:    #e0ddf5;
+
+  --text:         #0e0c1e;
+  --text-soft:    #2e2b45;
+  --muted:        #5f5c7a;
+  --subtle:       #9590b0;
+
+  --border:       #d4d0ea;
+  --border-hi:    #b5b0d5;
+
+  --primary:      #6642ee;
+  --primary-2:    #8060ff;
+  --primary-3:    #3b22bb;
+  --primary-soft: rgba(102, 66, 238, .1);
+  --primary-glow: rgba(102, 66, 238, .2);
+
+  --cyan:         #0088bb;
+  --cyan-soft:    rgba(0, 136, 187, .1);
+  --cyan-glow:    rgba(0, 136, 187, .2);
+
+  --green:        #00aa55;
+  --green-soft:   rgba(0, 170, 85, .1);
+
+  --amber:        #cc8800;
+  --amber-soft:   rgba(204, 136, 0, .1);
+
+  --danger:       #dd1144;
+  --danger-soft:  rgba(221, 17, 68, .1);
+
+  --grid-line:    rgba(102, 66, 238, .04);
+  --term-bg:      #eeeafb;
+  --term-text:    #2e2b4a;
+  --code-bg:      #e8e5f8;
+
+  --shadow-glow:    0 0 18px var(--primary-glow);
+  --shadow-glow-sm: 0 0 10px var(--primary-glow);
+  --shadow-modal:   0 24px 60px rgba(60, 40, 200, .18), 0 0 0 1px var(--primary-soft);
+  --shadow-overlay: 0 16px 40px rgba(60, 40, 200, .15), 0 0 0 1px var(--primary-soft);
+  --shadow-toast:   0 8px 24px rgba(60, 40, 200, .15), 0 0 0 1px var(--primary-soft);
+
+  --background:           var(--bg);
+  --foreground:           var(--text);
+  --card:                 var(--surface);
+  --card-foreground:      var(--text);
+  --popover:              var(--bg2);
+  --popover-foreground:   var(--text);
+  --primary-foreground:   #ffffff;
+  --secondary:            var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted-bg:             var(--surface-2);
+  --muted-foreground:     var(--muted);
+  --accent:               var(--cyan);
+  --accent-foreground:    #ffffff;
+  --destructive:          var(--danger);
+  --destructive-foreground: #ffffff;
+  --input:                var(--border);
+  --ring:                 var(--primary);
+}
